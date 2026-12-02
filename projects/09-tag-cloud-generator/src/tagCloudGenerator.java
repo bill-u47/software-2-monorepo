@@ -2,6 +2,8 @@ import java.util.Comparator;
 
 import components.map.Map;
 import components.map.Map1L;
+import components.set.Set;
+import components.set.Set1L;
 import components.simplereader.SimpleReader;
 import components.simplereader.SimpleReader1L;
 import components.simplewriter.SimpleWriter;
@@ -22,7 +24,8 @@ public final class tagCloudGenerator {
     private tagCloudGenerator() {
     }
 
-    private String separators = " \t\n\r,-.!?[]';:/()";
+    //The given string of separators
+    private static final String separatorStr = " \t\n\r,-.!?[]';:/()";
 
     //Comparator object for sorting by count
     private static final class CountLT
@@ -51,6 +54,33 @@ public final class tagCloudGenerator {
     }
 
     /**
+     * Returns the first word that doesn't include characters from
+     * {@code separators} or the longest string consisting of only characters
+     * from {@code separators}
+     *
+     * @param text
+     *            The text to process
+     * @param position
+     *            The starting index
+     * @param separators
+     *            Set of separator characters
+     * @return The first word or string of separators
+     */
+    private static String nextWordOrSeparator(String text, int position,
+            Set<Character> separators) {
+
+        boolean isSeparator = separators.contains(text.charAt(position));
+        int end = position + 1;
+
+        while (end < text.length()
+                && separators.contains(text.charAt(end)) == isSeparator) {
+            end++;
+        }
+
+        return text.substring(position, end);
+    }
+
+    /**
      * Returns a Map with the amount of words specified in {@code tagCount} and
      * their word counts from {@code in}
      *
@@ -62,10 +92,33 @@ public final class tagCloudGenerator {
      *
      * @requires
      */
-    private static Map<String, Integer> readFile(SimpleReader in,
+    private static Map<String, Integer> getWordCount(SimpleReader fileIn,
             int tagCount) {
 
-        return null;
+        Map<String, Integer> tags = new Map1L<>();
+
+        //Converts the given string into a set for easier comparison and processing
+        Set<Character> separators = new Set1L<>();
+        for (int i = 0; i < separatorStr.length(); i++) {
+
+            char separator = separatorStr.charAt(i);
+
+            if (!separators.contains(separator)) {
+                separators.add(separator);
+            }
+        }
+
+        while (!fileIn.atEOS()) {
+            String currentLine = fileIn.nextLine();
+            int position = 0;
+
+            while (position < currentLine.length()) {
+
+            }
+
+        }
+
+        return tags;
     }
 
     public static void main(String[] args) {
