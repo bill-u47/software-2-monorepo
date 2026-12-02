@@ -2,6 +2,8 @@ import java.util.Comparator;
 
 import components.map.Map;
 import components.map.Map1L;
+import components.queue.Queue;
+import components.queue.Queue1L;
 import components.set.Set;
 import components.set.Set1L;
 import components.simplereader.SimpleReader;
@@ -141,22 +143,50 @@ public final class tagCloudGenerator {
     private static void getTopWords(Map<String, Integer> wordCounts,
             int tagCount) {
 
-        SortingMachine<Map.Pair<String, Integer>> countSorter = new SortingMachine1L<>(
+        SortingMachine<Map.Pair<String, Integer>> sorter = new SortingMachine1L<>(
                 new CountLT());
 
         while (wordCounts.size() > 0) {
-            countSorter.add(wordCounts.removeAny());
+            sorter.add(wordCounts.removeAny());
         }
 
-        countSorter.changeToExtractionMode();
+        sorter.changeToExtractionMode();
 
         int limit = tagCount;
 
         for (int i = 0; i < limit; i++) {
-            Map.Pair<String, Integer> topWord = countSorter.removeFirst();
+            Map.Pair<String, Integer> topWord = sorter.removeFirst();
             wordCounts.add(topWord.key(), topWord.value());
         }
 
+    }
+
+    /**
+     * Sorts the words in {@code wordCounts} by alphabetical order and returns
+     * it in as a queue of Map.Pair
+     *
+     * @param wordCounts
+     *            The map of words to sort
+     * @clears wordCounts
+     * @return Queue of words sorted alphabetically
+     */
+    private static Queue<Map.Pair<String, Integer>> sortWords(
+            Map<String, Integer> wordCounts) {
+        SortingMachine<Map.Pair<String, Integer>> sorter = new SortingMachine1L<>(
+                new WordLT());
+        Queue<Map.Pair<String, Integer>> sortedWords = new Queue1L<>();
+
+        while (wordCounts.size() > 0) {
+            sorter.add(wordCounts.removeAny());
+        }
+
+        sorter.changeToExtractionMode();
+
+        while (sorter.size() > 0) {
+            sortedWords.enqueue(sorter.removeFirst());
+        }
+
+        return sortedWords;
     }
 
     public static void main(String[] args) {
