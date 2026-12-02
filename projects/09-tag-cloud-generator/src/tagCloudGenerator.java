@@ -128,6 +128,37 @@ public final class tagCloudGenerator {
         return tags;
     }
 
+    /**
+     * Reduces {@code wordCounts} so that it only includes the top
+     * {@code tagCount} words
+     *
+     * @param wordCounts
+     *            The map of words to be reduced
+     * @param tagCount
+     *            The amount of words to reduce to
+     * @updates wordCounts
+     */
+    private static void getTopWords(Map<String, Integer> wordCounts,
+            int tagCount) {
+
+        SortingMachine<Map.Pair<String, Integer>> countSorter = new SortingMachine1L<>(
+                new CountLT());
+
+        while (wordCounts.size() > 0) {
+            countSorter.add(wordCounts.removeAny());
+        }
+
+        countSorter.changeToExtractionMode();
+
+        int limit = tagCount;
+
+        for (int i = 0; i < limit; i++) {
+            Map.Pair<String, Integer> topWord = countSorter.removeFirst();
+            wordCounts.add(topWord.key(), topWord.value());
+        }
+
+    }
+
     public static void main(String[] args) {
         SimpleReader in = new SimpleReader1L();
         SimpleWriter out = new SimpleWriter1L();
