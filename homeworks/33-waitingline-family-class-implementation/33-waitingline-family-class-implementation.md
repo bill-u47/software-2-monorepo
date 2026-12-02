@@ -1,8 +1,8 @@
 # [Homework 33: WaitingLine Family Class Implementation][hw33]
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) -->
-- **Due Date**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) -->
+- **Andrew Bilyeu**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) -->
+- **bilyeu.14**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) -->
+- **11/19/26 @1:50pm EST**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) -->
 
 ## Preparation
 
@@ -41,17 +41,21 @@ have to waste time entering your code during the lab.
 public class WaitingLineSecondary<T> extends WaitingLine<T> {
     @Override
     public boolean equals(Object o) {
-
+        boolean isEqual = false;
+        if (this == o) {
+            isEqual = true;
+        }
+        return isEqual;
     }
 
     @Override
     public int hashCode() {
-
+        return Objects.hash(this);
     }
 
     @Override
     public String toString() {
-
+        String item = "'" + this.hashCode() "'";
     }
 }
 ```

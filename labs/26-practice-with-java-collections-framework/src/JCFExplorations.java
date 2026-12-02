@@ -1,5 +1,4 @@
 import components.naturalnumber.NaturalNumber;
-
 /**
  * Simple class to experiment with the Java Collections Framework and how it
  * compares with the OSU CSE collection components.
@@ -68,14 +67,26 @@ public final class JCFExplorations {
      *  the nearest integer); all other employees have the same salary]
      * </pre>
      */
+    private static int raiseMethod(Integer percent) {
+        percent = percent / 10;
+        this = this * (1 + percent);
+    }
     public static void giveRaise(java.util.Map<String, Integer> map,
             char initial, int raisePercent) {
         assert map != null : "Violation of: map is not null";
         assert raisePercent > 0 : "Violation of: raisePercent > 0";
 
-        // TODO - fill in body
+        for (String letter : map.keySet()) {
+            if (letter.equals(initial)) {
+                map.forEach(BiConsumer<letter, map.get(letter)> raiseMethod(raisePercent));
+            }
+        }
+
+
 
     }
+
+
 
     /**
      * Increments by 1 every element in the given {@code Set}.

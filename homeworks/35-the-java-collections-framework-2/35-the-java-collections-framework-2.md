@@ -1,8 +1,8 @@
 # [Homework 35: The Java Collections Framework 2][hw35]
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) -->
-- **Due Date**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) -->
+- **Andrew Bilyeu**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) -->
+- **bilyeu.14**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) -->
+- **12/1/26 @ 1:50pm EST**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) -->
 
 ## Preparation
 
@@ -51,8 +51,27 @@ have to waste time entering your code during the lab.
  *  the nearest integer); all other employees have the same salary]
  * </pre>
  */
-private static void giveRaise(components.map.Map<String, Integer> map,
-        char initial, int raisePercent) {...}
+public static int raiseMethod(int value, int percent) {
+    return value + (value * percent) / 100;
+}
+
+public static void giveRaise(components.map.Map<String, Integer> map,
+        char initial, int raisePercent) {
+    assert map != null : "Violation of: map is not null";
+    assert raisePercent > 0 : "Violation of: raisePercent > 0";
+
+    components.map.Map<String, Integer> temp = map.newInstance();
+
+    for (String name : map.value()) {
+        int salary = map.value();
+        if (name.charAt(0) == initial) {
+            salary = raiseMethod(salary, raisePercent)
+        }
+        temp.add(name, salary)
+    }
+    map.transferFrom(temp);
+
+}
 ```
 
 ### Problem 2
@@ -87,8 +106,20 @@ private static void giveRaise(components.map.Map<String, Integer> map,
  *  the nearest integer); all other employees have the same salary]
  * </pre>
  */
-private static void giveRaise(java.util.Map<String, Integer> map,
-        char initial, int raisePercent) {...}
+public static int raiseMethod(int value, int percent) {
+    return value + (value * percent) / 100;
+}
+
+public static void giveRaise(java.util.Map<String, Integer> map,
+        char initial, int raisePercent) {
+
+    for (java.util.Map.Entry<String, Integer> entry : map.entrySet()) {
+        String name = entry.getKey();
+        if (!name.isEmpty() && name.charAt(0) == initial) {
+            entry.setValue(raiseMethod(entry.getValue(), raisePercent));
+        }
+    }
+}
 ```
 
 ## Submission
