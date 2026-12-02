@@ -193,8 +193,5 @@ public final class tagCloudGenerator {
         SimpleReader in = new SimpleReader1L();
         SimpleWriter out = new SimpleWriter1L();
 
-        //Placeholder objects to avoid imported libraries being deleted with each save
-        Map<String, String> placeHolderMap = new Map1L<>();
-        SortingMachine placeHolderSort = new SortingMachine1L<>(Comparator<int> order);
     }
 }
