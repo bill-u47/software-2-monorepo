@@ -1,3 +1,5 @@
+import java.util.Comparator;
+
 import components.map.Map;
 import components.map.Map1L;
 import components.simplereader.SimpleReader;
@@ -20,13 +22,32 @@ public final class tagCloudGenerator {
     private tagCloudGenerator() {
     }
 
+    private String separators = " \t\n\r,-.!?[]';:/()";
+
+    static class alphabeticalAndOccurence
+            implements Comparator<Map.Pair<String, Integer>> {
+        @Override
+        public int compare(Map<String, Integer> left,
+                Map<String, Integer> right) {
+            int result = left.key().compareTo(right.key());
+            if (result == 0) {
+                result = right.value().compareTo(left.value());
+            }
+            return result;
+        }
+    }
+
     /**
      * Returns a Map with the amount of words specified in {@code tagCount} and
      * their word counts from {@code in}
      *
      * @param in
+     *            The input file
      * @param tagCount
-     * @return
+     *            The specified number of tags
+     * @return Map of the words with the highest word counts from {@code in}
+     *
+     * @requires
      */
     private static Map<String, Integer> readFile(SimpleReader in,
             int tagCount) {
