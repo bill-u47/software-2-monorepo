@@ -24,16 +24,11 @@ public final class tagCloudGenerator {
 
     private String separators = " \t\n\r,-.!?[]';:/()";
 
-    static class alphabeticalAndOccurence
-            implements Comparator<Map.Pair<String, Integer>> {
+    //Comparator object for alphabetical ordering
+    private static final class StringLT implements Comparator<String> {
         @Override
-        public int compare(Map<String, Integer> left,
-                Map<String, Integer> right) {
-            int result = left.key().compareTo(right.key());
-            if (result == 0) {
-                result = right.value().compareTo(left.value());
-            }
-            return result;
+        public int compare(String o1, String o2) {
+            return o1.compareToIgnoreCase(o2);
         }
     }
 
