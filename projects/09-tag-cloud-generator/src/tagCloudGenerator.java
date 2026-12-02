@@ -81,19 +81,15 @@ public final class tagCloudGenerator {
     }
 
     /**
-     * Returns a Map with the amount of words specified in {@code tagCount} and
-     * their word counts from {@code in}
+     * Returns a Map of all the words in {@code fileIn} and their word counts
      *
      * @param in
      *            The input file
-     * @param tagCount
-     *            The specified number of tags
-     * @return Map of the words with the highest word counts from {@code in}
+     * @return Map of all the words and their word counts from {@code in}
      *
-     * @requires
+     * @requires fileIn.isOpen();
      */
-    private static Map<String, Integer> getWordCount(SimpleReader fileIn,
-            int tagCount) {
+    private static Map<String, Integer> getWordCount(SimpleReader fileIn) {
 
         Map<String, Integer> tags = new Map1L<>();
 
@@ -113,9 +109,20 @@ public final class tagCloudGenerator {
             int position = 0;
 
             while (position < currentLine.length()) {
+                String token = nextWordOrSeparator(currentLine, position,
+                        separators);
 
+                if (!separators.contains(token.charAt(0))) {
+                    String word = token.toLowerCase();
+
+                    if (tags.hasKey(word)) {
+                        tags.replaceValue(word, tags.value(word) + 1);
+                    } else {
+                        tags.add(word, 1);
+                    }
+                }
+                position += token.length();
             }
-
         }
 
         return tags;
