@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "tagCloudGenerator",
+            "request": "launch",
+            "mainClass": "tagCloudGenerator",
+            "projectName": "software-2-monorepo_2b7bf099"
+        },
+        {
+            "type": "java",
             "name": "Program1Parse1",
             "request": "launch",
             "mainClass": "Program1Parse1",

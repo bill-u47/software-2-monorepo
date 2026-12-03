@@ -67,23 +67,21 @@ public final class JCFExplorations {
      *  the nearest integer); all other employees have the same salary]
      * </pre>
      */
-    private static int raiseMethod(Integer percent) {
-        percent = percent / 10;
-        this = this * (1 + percent);
+    public static int raiseMethod(int value, int percent) {
+        return value + (value * percent) / 100;
     }
+
     public static void giveRaise(java.util.Map<String, Integer> map,
             char initial, int raisePercent) {
         assert map != null : "Violation of: map is not null";
         assert raisePercent > 0 : "Violation of: raisePercent > 0";
 
-        for (String letter : map.keySet()) {
-            if (letter.equals(initial)) {
-                map.forEach(BiConsumer<letter, map.get(letter)> raiseMethod(raisePercent));
+        for (java.util.Map.Entry<String, Integer> entry : map.entrySet()) {
+            String name = entry.getKey();
+            if (!name.isEmpty() && name.charAt(0) == initial) {
+                entry.setValue(raiseMethod(entry.getValue(), raisePercent));
             }
         }
-
-
-
     }
 
 
