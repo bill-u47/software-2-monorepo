@@ -13,17 +13,21 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 
+/**
+ * Program that generates a tag/word cloud from a given input text
+ *
+ * @author Andrew Bilyeu, Dennis Huang
+ */
 public final class JavaTagCloudJCF {
     /**
      * Set of separators
+     * 
      * @returns a set of characters that are separators
      */
 
-    private static final Set<Character> SEPARATORS = Set.of(
-            ',', '.', ':', ';', '!', '?', '"', '\'', '`',
-            '(', ')', '[', ']',
-            '-', '_', '/', '\\', '*',
-            ' ', '\t', '\n', '\r');
+    private static final Set<Character> SEPARATORS = Set.of(',', '.', ':', ';',
+            '!', '?', '"', '\'', '`', '(', ')', '[', ']', '-', '_', '/', '\\',
+            '*', ' ', '\t', '\n', '\r');
     /**
      * min css font size is 11.
      */
@@ -44,10 +48,10 @@ public final class JavaTagCloudJCF {
      * Counts every word in the input, ignoring case.
      *
      * @param reader
-     *             open reader for the input text file
+     *            open reader for the input text file
      * @return map from each lowercase word to its number of occurrences
      * @throws IOException
-     *              if reading from the file fails
+     *             if reading from the file fails
      * @requires reader is open
      * @ensures countWords contains no separator characters in any key
      */
@@ -74,9 +78,9 @@ public final class JavaTagCloudJCF {
      * Adds the current word, if any, to the counts and empties the builder.
      *
      * @param counts
-     *             word counts to update
+     *            word counts to update
      * @param word
-     *             characters of the current word
+     *            characters of the current word
      * @updates counts
      * @clears word
      */
@@ -92,9 +96,9 @@ public final class JavaTagCloudJCF {
      * Selects the n most frequent words, breaking ties alphabetically.
      *
      * @param counts
-     *             map from each word to its count
+     *            map from each word to its count
      * @param n
-     *             number of words to select
+     *            number of words to select
      * @return the selected entries in alphabetical order
      * @requires 0 < n <= counts.size()
      * @ensures topWords has exactly n entries
@@ -116,11 +120,11 @@ public final class JavaTagCloudJCF {
      * Scales a word count to a CSS font class number.
      *
      * @param count
-     *             count of the word
+     *            count of the word
      * @param min
-     *             smallest count among the displayed words
+     *            smallest count among the displayed words
      * @param max
-     *             largest count among the displayed words
+     *            largest count among the displayed words
      * @return a value from 11 to 48
      * @requires min <= count <= max
      */
@@ -136,7 +140,7 @@ public final class JavaTagCloudJCF {
      * Escapes the characters that have special meaning in HTML text.
      *
      * @param text
-     *             text to escape
+     *            text to escape
      * @return the escaped text
      */
     private static String escapeHtml(String text) {
@@ -148,11 +152,11 @@ public final class JavaTagCloudJCF {
      * Writes the complete tag cloud HTML document.
      *
      * @param out
-     *             writer for the output file
+     *            writer for the output file
      * @param source
-     *             path of the input file, shown in the title
+     *            path of the input file, shown in the title
      * @param words
-     *             words and counts, in display order
+     *            words and counts, in display order
      * @requires out is open
      * @ensures a well-formed HTML document is written to out
      */
@@ -196,7 +200,7 @@ public final class JavaTagCloudJCF {
      * Prompts until the user enters a positive integer.
      *
      * @param in
-     *             scanner reading user input
+     *            scanner reading user input
      * @return the integer entered
      * @ensures readPositiveInt > 0
      */
@@ -217,7 +221,7 @@ public final class JavaTagCloudJCF {
      * Main method.
      *
      * @param args
-     *             the command line arguments
+     *            the command line arguments
      */
     public static void main(String[] args) {
         try (Scanner in = new Scanner(System.in)) {
