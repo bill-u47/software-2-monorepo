@@ -38,14 +38,7 @@
     ],
     "print.sourcecode.colourScheme": "A11 Y",
     "java.debug.settings.onBuildFailureProceed": true,
-    "java.project.referencedLibraries": [
-        "lib\\binary-tree-utility.jar",
-        "lib\\BWClient.jar",
-        "lib\\BWServer.jar",
-        "lib\\components.jar",
-        "lib\\hamcrest-core-1.3.jar",
-        "lib\\junit-4.13.2.jar"
-    ],
+    "java.project.referencedLibraries": [],
     "java.project.sourcePaths": [
         ".",
         "labs\\10-binary-search-trees\\src",
@@ -63,7 +56,6 @@
         "projects\\06-list-with-retreat\\src",
         "projects\\06-list-with-retreat\\test",
         "projects\\07-program-and-statement\\src",
-        "projects\\09-program-and-statement\\src",
         "projects\\09-tag-cloud-generator\\src"
     ],
 }
