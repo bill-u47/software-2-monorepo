@@ -1,8 +1,8 @@
 # [Homework 37: Java Class/Static Data Members - EmailAccount][hw37]
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) -->
-- **Due Date**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) -->
+- **Andrew Bilyeu**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) -->
+- **bilyeu.14**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) -->
+- **12/8/26 @1:50pm EST**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) -->
 
 ## Preparation
 
@@ -48,7 +48,7 @@ have to waste time entering your code during the lab.
 /**
  * Implementation of {@code EmailAccount}.
  *
- * @author Put your name here
+ * @author Andrew Bilyeu
  *
  */
 public final class EmailAccount1 implements EmailAccount {
@@ -58,7 +58,9 @@ public final class EmailAccount1 implements EmailAccount {
      */
 
     // TODO - declare static and instance data members
-
+    private static final Map<String, Integer> LAST_NAME_COUNTS = new HashMap<>();
+    private final String fullName;
+    private final String address;
     /*
      * Constructor ------------------------------------------------------------
      */
@@ -73,7 +75,11 @@ public final class EmailAccount1 implements EmailAccount {
      */
     public EmailAccount1(String firstName, String lastName) {
 
-        // TODO - fill in body
+        this.fullName = firstName + " " + lastName;
+        String key = lastName.toLowerCase();
+        int number = LAST_NAME_COUNTS.getOrDefault(key, 0) + 1;
+        LAST_NAME_COUNTS.put(key, number);
+        this.address = key + "." + number + "@osu.edu";
 
     }
 
@@ -84,21 +90,21 @@ public final class EmailAccount1 implements EmailAccount {
     @Override
     public String name() {
 
-        // TODO - fill in body
+        return this.fullName;
 
     }
 
     @Override
     public String emailAddress() {
 
-        // TODO - fill in body
+        return this.address();
 
     }
 
     @Override
     public String toString() {
 
-        // TODO - fill in body
+        return "Name: " + this.fullName + ", Email: " + this.address;
 
     }
 
