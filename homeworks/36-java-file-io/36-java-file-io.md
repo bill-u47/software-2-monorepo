@@ -1,8 +1,8 @@
 # [Homework 36: Java File I/O][hw36]
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) -->
-- **Due Date**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) -->
+- **Andrew Bilyeu**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) -->
+- **bilyeu.14**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) -->
+- **12/3/26 @ 1:50pm**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) -->
 
 ## Preparation
 
@@ -37,8 +37,18 @@ have to waste time entering your code during the lab.
 
 ```java
 public static void main(String[] args) {
+    SimpleReader input = new SimpleReader1L(args[0]);
+    SimpleWriter output = new SimpleWriter1L(args[1]);
 
+    while (!input.atEOS()) {
+        String line = input.nextLine();
+        output.println(line);
+    }
+
+    input.close();
+    output.close();
 }
+
 ```
 
 ### Problem 2
@@ -49,8 +59,18 @@ public static void main(String[] args) {
 > IOExceptions but simply declare that main may throw an IOException.
 
 ```java
-public static void main(String[] args) {
+public static void main(String[] args) throws IOException {
+    BufferedReader input = new BufferedReader(new FileReader(args[0]));
+    PrintWriter output = new PrintWriter(new BufferedWriter(new FileWriter(args[1])));
 
+    String line = input.readLine();
+    while (line != null) {
+        output.println(line);
+        line = input.readLine();
+    }
+
+    input.close();
+    output.close();
 }
 ```
 
@@ -62,8 +82,52 @@ public static void main(String[] args) {
 
 ```java
 public static void main(String[] args) {
+    BufferedReader input;
+    try {
+        input = new BufferedReader(new FileReader(args[0]));
+    } catch (IOException e) {
+        System.err.println("Error opening input file: " + e.getMessage());
+        return;
+    }
 
+    PrintWriter output;
+    try {
+        output = new PrintWriter(
+                new BufferedWriter(new FileWriter(args[1])));
+    } catch (IOException e) {
+        System.err.println("Error opening output file: " + e.getMessage());
+        try {
+            input.close();
+        } catch (IOException e2) {
+            System.err.println(
+                    "Error closing input file: " + e2.getMessage());
+        }
+        return;
+    }
+
+    try {
+        String line = input.readLine();
+        while (line != null) {
+            output.println(line);
+            line = input.readLine();
+        }
+    } catch (IOException e) {
+        System.err.println("Error reading input file: " + e.getMessage());
+    }
+
+    try {
+        input.close();
+    } catch (IOException e) {
+        System.err.println("Error closing input file: " + e.getMessage());
+    }
+
+    output.close();
+    if (output.checkError()) {
+        System.err.println("Error writing or closing output file: "
+                + args[1]);
+    }
 }
+
 ```
 
 ## Submission
