@@ -21,7 +21,7 @@ import java.util.Set;
 public final class JavaTagCloudJCF {
     /**
      * Set of separators
-     * 
+     *
      * @returns a set of characters that are separators
      */
 
@@ -49,7 +49,7 @@ public final class JavaTagCloudJCF {
      *
      * @param reader
      *            open reader for the input text file
-     * @return map from each lowercase word to its number of occurrences
+     * @return map from each lowercase word to its word count
      * @throws IOException
      *             if reading from the file fails
      * @requires reader is open
@@ -75,7 +75,7 @@ public final class JavaTagCloudJCF {
     }
 
     /**
-     * Adds the current word, if any, to the counts and empties the builder.
+     * Adds the current word and updates word counts
      *
      * @param counts
      *            word counts to update
@@ -93,7 +93,7 @@ public final class JavaTagCloudJCF {
     }
 
     /**
-     * Selects the n most frequent words, breaking ties alphabetically.
+     * Selects the n most frequent words, sorted alphabetically
      *
      * @param counts
      *            map from each word to its count
@@ -197,7 +197,7 @@ public final class JavaTagCloudJCF {
     }
 
     /**
-     * Prompts until the user enters a positive integer.
+     * Continuously prompts the user for a positive integer input
      *
      * @param in
      *            scanner reading user input
